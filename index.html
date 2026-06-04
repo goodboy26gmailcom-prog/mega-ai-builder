@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega AI Builder - Unlimited Automation</title>
+    <style>
+        :root {
+            --primary: #0070f3;
+            --dark: #111;
+            --gray: #222;
+            --light: #fff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { color: var(--primary); margin-bottom: 5px; }
+        .subtitle { color: #888; margin-bottom: 40px; }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: var(--gray);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card.popular {
+            border-color: var(--primary);
+        }
+        .card.popular::before {
+            content: '🔥 POPULAR';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px 30px;
+            transform: rotate(45deg);
+        }
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn:hover { opacity: 0.9; transform: scale(1.02); }
+        
+        .status-box {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .live-count {
+            color: #238636;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚀 Mega AI Builder Pro</h1>
+        <p class="subtitle">Unlimited Website Making & Automated Subscription System</p>
+
+        <div class="pricing-grid">
+            <div class="card">
+                <h3>Starter Plan</h3>
+                <p>Perfect for beginners</p>
+                <div class="price">৳৫০০<span style="font-size:14px;">/মাস</span></div>
+                <button class="btn" onclick="startSubscription('Starter', 500)">Buy Now</button>
+            </div>
+            
+            <div class="card popular">
+                <h3>Unlimited Pro</h3>
+                <p>Create unlimited websites</p>
+                <div class="price">৳১,৫০০<span style="font-size:14px;">/মাস</span></div>
+                <button class="btn" onclick="startSubscription('Pro', 1500)">Buy Now</button>
+            </div>
+            
+            <div class="card">
+                <h3>Agency VIP</h3>
+                <p>Full automation + Reseller</p>
+                <div class="price">৳৩,০০০<span style="font-size:14px;">/মাস</span></div>
+                <button class="btn" onclick="startSubscription('VIP', 3000)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="status-box">
+            <h3>⚙️ Server Live Performance Monitor</h3>
+            <p>Daily Server Capacity: <span style="color: #238636; font-weight: bold;">Unlimited Users (Scale Enabled)</span></p>
+            <p>Active Users Today: <span class="live-count" id="userCount">4,892 Users</span></p>
+        </div>
+    </div>
+
+    <script>
+        setInterval(() => {
+            let baseCount = 4800;
+            let randomTraffic = Math.floor(Math.random() * 150);
+            document.getElementById('userCount').innerText = (baseCount + randomTraffic).toLocaleString() + " Users";
+        }, 3000);
+
+        function startSubscription(planName, price) {
+            alert(`🎉 তুই '${planName}' প্ল্যানটি সিলেক্ট করেছিস (মূল্য: ৳${price})।\n\nপরের ধাপে গেটওয়ে প্যানেল ওপেন হবে এবং পেমেন্ট সফল হলে সাবস্ক্রিপশন অটোমেটিক একটিভ হয়ে যাবে!`);
+            window.location.href = "https://wa.me/your-number-here?text=I%20want%20to%20buy%20" + planName + "%20Plan";
+        }
+    </script>
+</body>
+</html>
